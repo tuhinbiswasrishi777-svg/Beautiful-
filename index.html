@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine?</title>
+    <style>
+        body {
+            background-color: #ffe4e1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            overflow: hidden;
+        }
+        .container { text-align: center; }
+        h1 { color: #d81b60; font-size: 2rem; }
+        .buttons { margin-top: 30px; position: relative; height: 150px; }
+        button {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        #yes-btn { background-color: #ff4081; color: white; }
+        #no-btn {
+            background-color: #888;
+            color: white;
+            position: absolute;
+            transition: 0.1s; /* Makes it jump faster */
+        }
+        img { width: 250px; border-radius: 20px; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <div id="quiz" class="container">
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHpueXJpbm8zd3pueXJpbm8zd3pueXJpbm8zd3pueXJpbm8meXAmZW5fbWlzYyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/cLS1cfxvGOPVpf9g3y/giphy.gif" alt="Cute gif">
+        <h1>Will you be my Valentine?</h1>
+        <div class="buttons">
+            <button id="yes-btn">Yes</button>
+            <button id="no-btn">No</button>
+        </div>
+    </div>
+
+    <div id="success" class="container hidden">
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM3ZneXJpbm8zd3pueXJpbm8zd3pueXJpbm8zd3pueXJpbm8meXAmZW5fbWlzYyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/26FLdmIp6wJr91JAI/giphy.gif" alt="Happy gif">
+        <h1>Yay! ❤️ See you then!</h1>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById("no-btn");
+        const yesBtn = document.getElementById("yes-btn");
+
+        // The "Runaway" logic seen in the video
+        function moveButton() {
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+        }
+
+        noBtn.addEventListener("mouseover", moveButton); // For PC
+        noBtn.addEventListener("touchstart", moveButton); // For Mobile
+
+        yesBtn.addEventListener("click", () => {
+            document.getElementById("quiz").classList.add("hidden");
+            document.getElementById("success").classList.remove("hidden");
+        });
+    </script>
+</body>
+</html>
